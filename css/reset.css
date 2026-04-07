@@ -1,0 +1,107 @@
+/**
+ * CSS Reset moderno
+ * Basado en Josh Comeau's Custom CSS Reset
+ * https://www.joshwcomeau.com/css/custom-css-reset/
+ */
+
+/* Box sizing más intuitivo */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Eliminar márgenes por defecto */
+* {
+  margin: 0;
+}
+
+/* Mejoras tipográficas */
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Mejorar renderizado de media */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Heredar fuentes en inputs */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Evitar overflow de texto */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* Crear stacking context en root */
+#root,
+#__next {
+  isolation: isolate;
+}
+
+/* Reset de listas */
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+/* Reset de enlaces */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Reset de botones */
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Reset de fieldset */
+fieldset {
+  border: none;
+  padding: 0;
+}
+
+/* Reset de tablas */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* Eliminar animaciones para usuarios que lo prefieran */
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

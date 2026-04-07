@@ -1,0 +1,661 @@
+/**
+ * Mata Murciélagos - Estilos principales
+ * Juego HTML5 Canvas con JavaScript ES6+
+ * 
+ * Tabla de contenidos:
+ * 1. Variables CSS
+ * 2. Base y tipografía
+ * 3. Layout principal
+ * 4. Header
+ * 5. Paneles de información
+ * 6. Área del juego
+ * 7. Controles táctiles
+ * 8. Puntuaciones
+ * 9. Footer
+ * 10. Utilidades
+ * 11. Media queries (responsive)
+ * 12. Animaciones
+ */
+
+/* ==========================================================================
+   1. Variables CSS
+   ========================================================================== */
+:root {
+  /* Colores principales */
+  --color-primary: #00ff88;
+  --color-secondary: #ff6b6b;
+  --color-accent: #4ecdc4;
+  
+  /* Colores de fondo */
+  --color-bg-dark: #0a0a1a;
+  --color-bg-medium: #1a1a2e;
+  --color-bg-light: #2d2d44;
+  
+  /* Colores de texto */
+  --color-text: #ffffff;
+  --color-text-muted: #aaaaaa;
+  --color-text-dark: #333333;
+  
+  /* Colores de estado */
+  --color-success: #44ff44;
+  --color-warning: #ffaa00;
+  --color-danger: #ff4444;
+  
+  /* Power-ups */
+  --color-powerup-rapid: #ffff00;
+  --color-powerup-shield: #00ffff;
+  --color-powerup-life: #ff00ff;
+  --color-powerup-damage: #ff6600;
+  
+  /* Espaciado */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  
+  /* Bordes */
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-full: 50%;
+  
+  /* Sombras */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 20px rgba(0, 255, 136, 0.3);
+  
+  /* Transiciones */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+  
+  /* Tipografía */
+  --font-main: 'Segoe UI', Arial, sans-serif;
+  --font-title: Impact, 'Arial Black', sans-serif;
+  
+  /* Dimensiones del canvas */
+  --canvas-width: 600px;
+  --canvas-height: 650px;
+}
+
+/* ==========================================================================
+   2. Base y tipografía
+   ========================================================================== */
+html {
+  box-sizing: border-box;
+  font-size: 16px;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+body {
+  background: linear-gradient(135deg, var(--color-bg-dark) 0%, var(--color-bg-medium) 100%);
+  color: var(--color-text);
+  font-family: var(--font-main);
+  font-size: 1rem;
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   3. Layout principal
+   ========================================================================== */
+.game-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+}
+
+.game-main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--spacing-lg);
+  flex: 1;
+  padding: var(--spacing-md) 0;
+}
+
+/* ==========================================================================
+   4. Header
+   ========================================================================== */
+.game-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-md);
+}
+
+.logo-container {
+  text-align: center;
+}
+
+.logo {
+  max-width: 200px;
+  height: auto;
+  filter: drop-shadow(var(--shadow-md));
+}
+
+/* ==========================================================================
+   5. Paneles de información
+   ========================================================================== */
+.info-panel {
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.info-section {
+  background: var(--color-bg-medium);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-title {
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-md);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Lista de controles */
+.controls-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.control-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.key-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 70px;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--border-radius-sm);
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: var(--color-accent);
+  text-transform: uppercase;
+}
+
+.control-desc {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+/* Lista de power-ups */
+.powerups-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.powerup-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.powerup-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--border-radius-full);
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: var(--color-bg-dark);
+}
+
+.powerup-rapid .powerup-icon { background: var(--color-powerup-rapid); }
+.powerup-shield .powerup-icon { background: var(--color-powerup-shield); }
+.powerup-life .powerup-icon { background: var(--color-powerup-life); }
+.powerup-damage .powerup-icon { background: var(--color-powerup-damage); }
+
+.powerup-desc {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+/* Texto "Acerca de" */
+.about-text {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   6. Área del juego
+   ========================================================================== */
+.game-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#canvas {
+  display: block;
+  background: var(--color-bg-dark);
+  border-radius: var(--border-radius-md);
+  box-shadow: 
+    var(--shadow-lg),
+    var(--shadow-glow),
+    inset 0 0 100px rgba(0, 0, 0, 0.5);
+  border: 2px solid var(--color-primary);
+  cursor: pointer;
+  touch-action: none;
+  /* Permitir que el canvas cambie de tamano */
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+#canvas:focus {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   7. Controles táctiles
+   ========================================================================== */
+.touch-controls {
+  display: none;
+  width: 100%;
+  padding: var(--spacing-lg);
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--spacing-md);
+}
+
+.touch-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 50px);
+  grid-template-rows: repeat(3, 50px);
+  gap: var(--spacing-xs);
+}
+
+.touch-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-light);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--border-radius-md);
+  color: var(--color-text);
+  font-size: 1.25rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.touch-btn:active,
+.touch-btn.active {
+  background: var(--color-accent);
+  color: var(--color-bg-dark);
+  transform: scale(0.95);
+}
+
+.touch-btn--up { grid-column: 2; grid-row: 1; }
+.touch-btn--left { grid-column: 1; grid-row: 2; }
+.touch-btn--right { grid-column: 3; grid-row: 2; }
+.touch-btn--down { grid-column: 2; grid-row: 3; }
+
+.touch-btn--fire {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--border-radius-full);
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+  font-size: 1rem;
+}
+
+.touch-btn--fire:active,
+.touch-btn--fire.active {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.arrow {
+  font-size: 1.5rem;
+}
+
+/* ==========================================================================
+   8. Puntuaciones
+   ========================================================================== */
+.scores-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.medal-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.scores-container {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.scores-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.score-item {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-sm);
+  background: var(--color-bg-light);
+  border-radius: var(--border-radius-sm);
+  font-size: 0.875rem;
+  transition: background var(--transition-fast);
+}
+
+.score-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.score-item--best {
+  background: linear-gradient(90deg, rgba(0, 255, 136, 0.2), transparent);
+  border-left: 3px solid var(--color-primary);
+}
+
+.score-rank {
+  width: 30px;
+  font-weight: bold;
+  color: var(--color-accent);
+}
+
+.score-name {
+  flex: 1;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.score-points {
+  font-weight: bold;
+  color: var(--color-primary);
+}
+
+/* Botones de control */
+.game-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.control-button {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--border-radius-sm);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.control-button:hover {
+  background: var(--color-accent);
+  color: var(--color-bg-dark);
+}
+
+.control-button:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   9. Footer
+   ========================================================================== */
+.game-footer {
+  text-align: center;
+  padding: var(--spacing-lg);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: var(--spacing-lg);
+}
+
+.copyright {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+/* ==========================================================================
+   10. Utilidades
+   ========================================================================== */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   11. Media queries (responsive)
+   ========================================================================== */
+
+/* Tablets y pantallas medianas */
+@media (max-width: 1200px) {
+  .game-main {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .info-panel {
+    width: 100%;
+    max-width: 600px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .info-panel--left {
+    order: 2;
+  }
+  
+  .info-panel--right {
+    order: 3;
+  }
+  
+  .game-container {
+    order: 1;
+  }
+  
+  .info-section {
+    flex: 1;
+    min-width: 200px;
+  }
+}
+
+/* Móviles */
+@media (max-width: 768px) {
+  :root {
+    font-size: 14px;
+  }
+  
+  .game-wrapper {
+    padding: var(--spacing-sm);
+  }
+  
+  .game-header {
+    padding: var(--spacing-sm);
+  }
+  
+  .logo {
+    max-width: 150px;
+  }
+  
+  #canvas {
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+    border-radius: var(--border-radius-sm);
+  }
+  
+  .touch-controls {
+    display: flex;
+  }
+  
+  .info-panel {
+    flex-direction: column;
+  }
+  
+  .info-section {
+    padding: var(--spacing-md);
+  }
+  
+  .info-panel--left {
+    display: none;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 480px) {
+  .touch-dpad {
+    grid-template-columns: repeat(3, 45px);
+    grid-template-rows: repeat(3, 45px);
+  }
+  
+  .touch-btn--fire {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .info-title {
+    font-size: 1rem;
+  }
+  
+  .game-controls {
+    flex-direction: row;
+  }
+  
+  .control-button {
+    flex: 1;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 0.75rem;
+  }
+}
+
+/* Modo horizontal en móviles */
+@media (max-width: 768px) and (orientation: landscape) {
+  .game-main {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+  
+  .game-container {
+    order: 2;
+    flex: 1;
+  }
+  
+  #canvas {
+    max-height: 80vh;
+    width: auto;
+  }
+  
+  .touch-controls {
+    flex-direction: column;
+    width: auto;
+    padding: var(--spacing-sm);
+  }
+  
+  .info-panel--left {
+    display: none;
+  }
+  
+  .info-panel--right {
+    order: 3;
+    width: 150px;
+    min-width: auto;
+  }
+}
+
+/* Preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Modo oscuro forzado */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+}
+
+/* ==========================================================================
+   12. Animaciones
+   ========================================================================== */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: var(--shadow-lg), var(--shadow-glow); }
+  50% { box-shadow: var(--shadow-lg), 0 0 30px rgba(0, 255, 136, 0.5); }
+}
+
+#canvas {
+  animation: glow 3s ease-in-out infinite;
+}
+
+.score-item--best {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Animación de entrada para paneles */
+.info-section {
+  animation: fadeSlideIn 0.5s ease-out;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

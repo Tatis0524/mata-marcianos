@@ -1,0 +1,24 @@
+{
+  "name": "mata-murcielagos",
+  "version": "2.0.0",
+  "description": "Juego tipo shooter desarrollado con JavaScript ES6+ y HTML5 Canvas",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve -l 3000",
+    "start": "npx serve -l 3000",
+    "build": "echo 'Static site - no build needed'"
+  },
+  "keywords": [
+    "game",
+    "html5",
+    "canvas",
+    "javascript",
+    "shooter",
+    "arcade"
+  ],
+  "author": "Autentia",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.1"
+  }
+}

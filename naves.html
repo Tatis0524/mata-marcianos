@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Mata Marcianos - Un emocionante juego de disparos espacial desarrollado con JavaScript y HTML5 Canvas">
+    <meta name="keywords" content="juego, HTML5, Canvas, JavaScript, arcade, shooter">
+    <meta name="author" content="Autentia">
+    <meta name="theme-color" content="#0a0a1a">
+    
+    <title>Mata Marcianos - Juego HTML5</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/bueno.png">
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/main.css">
+    
+    <!-- Preload de recursos críticos -->
+    <link rel="preload" href="images/fondovertical.png" as="image">
+    <link rel="preload" href="images/bueno.png" as="image">
+</head>
+<body>
+    <div class="game-wrapper">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="logo-container">
+                <img src="images/autentia.png" alt="Autentia Logo" class="logo" width="200" height="80">
+            </div>
+            <h1 class="visually-hidden">Mata Marcianos</h1>
+        </header>
+
+        <!-- Contenido principal -->
+        <main class="game-main">
+            <!-- Panel de información izquierdo -->
+            <aside class="info-panel info-panel--left" aria-label="Controles e información">
+                <section class="info-section">
+                    <h2 class="info-title">Controles</h2>
+                    <ul class="controls-list" role="list">
+                        <li class="control-item">
+                            <span class="key-badge">W A S D</span>
+                            <span class="control-desc">Mover</span>
+                        </li>
+                        <li class="control-item">
+                            <span class="key-badge">Flechas</span>
+                            <span class="control-desc">Mover</span>
+                        </li>
+                        <li class="control-item">
+                            <span class="key-badge">Espacio</span>
+                            <span class="control-desc">Disparar</span>
+                        </li>
+                        <li class="control-item">
+                            <span class="key-badge">P / Esc</span>
+                            <span class="control-desc">Pausar</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="info-section">
+                    <h2 class="info-title">Power-Ups</h2>
+                    <ul class="powerups-list" role="list">
+                        <li class="powerup-item powerup-rapid">
+                            <span class="powerup-icon">R</span>
+                            <span class="powerup-desc">Disparo Rápido</span>
+                        </li>
+                        <li class="powerup-item powerup-shield">
+                            <span class="powerup-icon">S</span>
+                            <span class="powerup-desc">Escudo</span>
+                        </li>
+                        <li class="powerup-item powerup-life">
+                            <span class="powerup-icon">+</span>
+                            <span class="powerup-desc">Vida Extra</span>
+                        </li>
+                        <li class="powerup-item powerup-damage">
+                            <span class="powerup-icon">x2</span>
+                            <span class="powerup-desc">Doble Daño</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="info-section">
+                    <h2 class="info-title">Acerca de</h2>
+                    <p class="about-text">
+                        Juego desarrollado con JavaScript ES6+ y HTML5 Canvas.
+                        Derrota a todos los Marcianos y vence al jefe final.
+                    </p>
+                </section>
+            </aside>
+
+            <!-- Área del juego -->
+            <div class="game-container">
+                <canvas 
+                    id="canvas" 
+                    width="600" 
+                    height="650"
+                    role="img"
+                    aria-label="Área de juego del Mata Marcianos"
+                >
+                    Tu navegador no soporta HTML5 Canvas. Por favor, actualiza a un navegador moderno.
+                </canvas>
+
+                <!-- Controles táctiles para móviles -->
+                <div class="touch-controls" aria-label="Controles táctiles">
+                    <div class="touch-dpad">
+                        <button class="touch-btn touch-btn--up" data-action="up" aria-label="Mover arriba">
+                            <span class="arrow">&#9650;</span>
+                        </button>
+                        <button class="touch-btn touch-btn--left" data-action="left" aria-label="Mover izquierda">
+                            <span class="arrow">&#9664;</span>
+                        </button>
+                        <button class="touch-btn touch-btn--right" data-action="right" aria-label="Mover derecha">
+                            <span class="arrow">&#9654;</span>
+                        </button>
+                        <button class="touch-btn touch-btn--down" data-action="down" aria-label="Mover abajo">
+                            <span class="arrow">&#9660;</span>
+                        </button>
+                    </div>
+                    <button class="touch-btn touch-btn--fire" data-action="fire" aria-label="Disparar">
+                        FIRE
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel de puntuaciones derecho -->
+            <aside class="info-panel info-panel--right" aria-label="Mejores puntuaciones">
+                <section class="info-section">
+                    <h2 class="info-title scores-title">
+                        <img src="images/medalla.png" alt="" class="medal-icon" width="24" height="24">
+                        Mejores Puntuaciones
+                    </h2>
+                    <div class="scores-container">
+                        <ul id="puntuaciones" class="scores-list" role="list" aria-live="polite">
+                            <!-- Las puntuaciones se cargan dinámicamente -->
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Botones de control -->
+                <section class="info-section game-controls">
+                    <h2 class="visually-hidden">Controles del juego</h2>
+                    <button id="btn-sound" class="control-button" aria-label="Alternar sonido">
+                        <span class="sound-on">Sonido ON</span>
+                        <span class="sound-off" hidden>Sonido OFF</span>
+                    </button>
+                    <button id="btn-fullscreen" class="control-button" aria-label="Pantalla completa">
+                        Pantalla Completa
+                    </button>
+                </section>
+            </aside>
+        </main>
+
+        <!-- Footer -->
+        <footer class="game-footer">
+            <p class="copyright">
+                &copy; 2024 Mata Marcianos | Desarrollado con HTML5, Canvas y JavaScript ES6+
+            </p>
+        </footer>
+    </div>
+
+    <!-- Script principal (módulo ES6) -->
+    <script type="module" src="js/main.js"></script>
+    
+    <!-- Script para controles táctiles y UI adicional -->
+    <script type="module">
+        import { inputManager } from './js/systems/InputManager.js';
+        import { soundManager } from './js/systems/SoundManager.js';
+        
+        // Esperar a que el juego esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Configurar controles táctiles
+            const touchControls = document.querySelectorAll('.touch-btn');
+            
+            touchControls.forEach(btn => {
+                const action = btn.dataset.action;
+                
+                btn.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    inputManager.handleTouchStart(action);
+                    btn.classList.add('active');
+                });
+                
+                btn.addEventListener('touchend', (e) => {
+                    e.preventDefault();
+                    inputManager.handleTouchEnd(action);
+                    btn.classList.remove('active');
+                });
+                
+                // También soporte para mouse en desarrollo
+                btn.addEventListener('mousedown', (e) => {
+                    inputManager.handleTouchStart(action);
+                    btn.classList.add('active');
+                });
+                
+                btn.addEventListener('mouseup', (e) => {
+                    inputManager.handleTouchEnd(action);
+                    btn.classList.remove('active');
+                });
+            });
+
+            // Botón de sonido
+            const soundBtn = document.getElementById('btn-sound');
+            if (soundBtn) {
+                soundBtn.addEventListener('click', () => {
+                    const enabled = soundManager.toggle();
+                    soundBtn.querySelector('.sound-on').hidden = !enabled;
+                    soundBtn.querySelector('.sound-off').hidden = enabled;
+                });
+            }
+
+            // Botón de pantalla completa
+            const fullscreenBtn = document.getElementById('btn-fullscreen');
+            if (fullscreenBtn) {
+                fullscreenBtn.addEventListener('click', () => {
+                    const gameContainer = document.querySelector('.game-container');
+                    if (document.fullscreenElement) {
+                        document.exitFullscreen();
+                    } else if (gameContainer) {
+                        gameContainer.requestFullscreen().catch(console.error);
+                    }
+                });
+            }
+
+            // Actualizar lista de puntuaciones
+            function updateScoresList() {
+                const scoresList = document.getElementById('puntuaciones');
+                if (!scoresList) return;
+
+                const storageKey = 'mataMurcielagos_scores';
+                try {
+                    const data = localStorage.getItem(storageKey);
+                    if (!data) {
+                        scoresList.innerHTML = '<li class="score-item score-item--empty">Sin puntuaciones aún</li>';
+                        return;
+                    }
+                    
+                    const scores = JSON.parse(data);
+                    if (!Array.isArray(scores) || scores.length === 0) {
+                        scoresList.innerHTML = '<li class="score-item score-item--empty">Sin puntuaciones aún</li>';
+                        return;
+                    }
+
+                    scoresList.innerHTML = '';
+                    scores.slice(0, 5).forEach((score, index) => {
+                        const li = document.createElement('li');
+                        li.className = 'score-item' + (index === 0 ? ' score-item--best' : '');
+                        const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `#${index + 1}`;
+                        li.innerHTML = `
+                            <span class="score-rank">${medal}</span>
+                            <span class="score-name">${score.name || 'Jugador'}</span>
+                            <span class="score-points">${score.score} pts</span>
+                        `;
+                        scoresList.appendChild(li);
+                    });
+                } catch (e) {
+                    console.warn('Error cargando puntuaciones:', e);
+                }
+            }
+
+            // Cargar puntuaciones iniciales
+            updateScoresList();
+
+            // Actualizar cuando cambia el storage
+            window.addEventListener('storage', updateScoresList);
+            
+            // Actualizar periódicamente
+            setInterval(updateScoresList, 3000);
+        });
+    </script>
+</body>
+</html>
